@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login abylolipop</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    background: url("https://files.catbox.moe/hpasfn.jpg") center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: #0f0f0fcc;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    width: 900px;
+    height: 500px;
+    display: flex;
+    color: white;
+    overflow: hidden;
+  }
+
+  .left {
+    flex: 1;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .input-group { margin-bottom: 20px; }
+
+  .input-group label {
+    font-size: 14px;
+    color: #ccc;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: #222;
+    color: white;
+    margin-top: 6px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    background: #f1c40f;
+    color: black;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+  }
+
+  .btn:hover {
+    background: #d4ac0d;
+  }
+
+  .right {
+    flex: 1;
+    background: #f39c12;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+
+  /* ✅ Avatar Slider */
+  .carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .avatar-wrap {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid #000;
+  }
+
+  #profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    background: #00000088;
+    color: white;
+  }
+
+  .nav-left { left: -10px; }
+  .nav-right { right: -10px; }
+
+  .error {
+    color: red;
+    font-size: 14px;
+    margin-top: 8px;
+    display: none;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="left">
+    <h2>Welcome Back Aby!</h2>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="username">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="password">
+    </div>
+
+    <button class="btn" onclick="login()">Sign In</button>
+    <span class="error" id="loginError">Username atau password salah</span>
+  </div>
+
+  <div class="right">
+    <div class ="carousel">
+      <button class="nav-btn nav-left" id="btnPrev">❮</button>
+      <div class="avatar-wrap">
+        <img id="profile-img" src="https://files.catbox.moe/15oxs7.jpg">
+      </div>
+      <button class="nav-btn nav-right" id="btnNext">❯</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ✅ Login Function */
+function login(){
+  const u = document.getElementById("username").value;
+  const p = document.getElementById("password").value;
+  const e = document.getElementById("loginError");
+
+  if(u === "aby" && p === "123"){
+    window.location.href = "https://t.me/abylolipop";
+  } else {
+    e.style.display = "block";
+  }
+}
+
+/* ✅ Image Slider */
+const imgs = [
+  "https://files.catbox.moe/msxrh1.jpg",
+  "https://files.catbox.moe/48p923.jpg",
+  "https://files.catbox.moe/15oxs7.jpg",
+  "https://files.catbox.moe/1r4p6w.jpg",
+  "https://files.catbox.moe/3v23qc.jpg"
+];
+
+const imgElem = document.getElementById("profile-img");
+let idx = 0;
+
+document.getElementById("btnNext").onclick = () => {
+  idx = (idx + 1) % imgs.length;
+  imgElem.src = imgs[idx];
+}
+
+document.getElementById("btnPrev").onclick = () => {
+  idx = (idx - 1 + imgs.length) % imgs.length;
+  imgElem.src = imgs[idx];
+}
+
+// auto slide
+setInterval(() => {
+  idx = (idx + 1) % imgs.length;
+  imgElem.src = imgs[idx];
+}, 5000);
+</script>
+
+</body>
+</html>
